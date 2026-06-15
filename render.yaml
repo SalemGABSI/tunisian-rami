@@ -1,0 +1,14 @@
+# Render Blueprint — free tier, NO credit card required.
+# Render builds the Dockerfile, serves over HTTPS, and supports WebSockets.
+#
+# Note: free web services sleep after ~15 min idle and take ~30-60s to wake on
+# the first request. State is in memory, so a sleep/restart clears live rooms.
+services:
+  - type: web
+    name: tunisian-rami
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: frankfurt          # closest free region to Tunisia / North Africa
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true           # redeploy on every push to the connected branch

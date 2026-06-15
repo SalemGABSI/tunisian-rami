@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.brand {
+  background:
+    linear-gradient(180deg, #3a2412 0%, var(--espresso) 100%);
+  color: var(--brass);
+  padding: 14px 26px 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  /* brass zellij stripe along the bottom edge */
+  border-bottom: 4px solid transparent;
+  border-image: repeating-linear-gradient(
+    90deg,
+    var(--brass) 0 14px,
+    var(--crimson) 14px 28px,
+    var(--mint) 28px 42px
+  ) 4;
+}
+
+.brand__logo {
+  color: var(--brass);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  font-family: Georgia, "Times New Roman", serif;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px;
+}

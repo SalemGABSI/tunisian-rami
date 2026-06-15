@@ -1,0 +1,101 @@
+/* ===== Tunisian coffeeshop theme ===== */
+:root {
+  --espresso: #2b1d12;   /* deep coffee brown (ink) */
+  --ink: #2b1d12;
+  --cream: #f4e7cf;      /* warm page background */
+  --panel: #fffaf0;      /* card / panel surface */
+  --sand: #e9d7b3;
+  --brass: #c8a04a;      /* gold/brass accents */
+  --brass-deep: #a87f2e;
+  --terracotta: #b5532a; /* primary action */
+  --terracotta-deep: #8f3d1c;
+  --crimson: #9b2226;    /* chéchia red */
+  --mint: #2e7d5b;       /* mint-tea green */
+  --felt-1: #1f7a45;
+  --felt-2: #134e2a;
+  --wood-1: #6b4423;
+  --wood-2: #3f2614;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  /* warm sand background with a faint zellij-style geometric wash */
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(200,160,74,0.10) 0 2px, transparent 2px),
+    linear-gradient(45deg, rgba(181,83,42,0.05) 25%, transparent 25%, transparent 75%, rgba(181,83,42,0.05) 75%),
+    linear-gradient(45deg, rgba(181,83,42,0.05) 25%, transparent 25%, transparent 75%, rgba(181,83,42,0.05) 75%);
+  background-size: 22px 22px, 44px 44px, 44px 44px;
+  background-position: 0 0, 0 0, 22px 22px;
+}
+
+* { box-sizing: border-box; }
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.2px;
+}
+
+button {
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--sand);
+  background: #fffdf7;
+  color: var(--ink);
+  font-weight: 600;
+  transition: background 0.12s ease, transform 0.05s ease, box-shadow 0.12s;
+}
+button:hover:not(:disabled) { background: #f6ecd5; box-shadow: 0 2px 5px rgba(0,0,0,0.12); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+button.primary {
+  background: linear-gradient(180deg, var(--terracotta), var(--terracotta-deep));
+  color: #fff7ec;
+  border-color: var(--terracotta-deep);
+}
+button.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #c45f33, var(--terracotta-deep));
+}
+
+input[type="text"], select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--sand);
+  background: #fffdf7;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+}
+input[type="text"]:focus, select:focus {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 2px rgba(200, 160, 74, 0.3);
+}
+
+.error-banner {
+  background: #fbe9e7;
+  color: #7f1d1d;
+  border: 1px solid #f3b8b0;
+  border-left: 5px solid var(--crimson);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-banner {
+  background: #eef6ef;
+  color: #1f5135;
+  border: 1px solid #bfe0c7;
+  border-left: 5px solid var(--mint);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}

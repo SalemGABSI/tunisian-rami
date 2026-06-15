@@ -1,0 +1,6 @@
+# Replace this with YOUR domain — e.g. a free name.duckdns.org pointed at the
+# VPS's public IP. Caddy will obtain and renew an HTTPS certificate for it
+# automatically and proxy everything (including the WebSocket) to the app.
+rami.example.com {
+    reverse_proxy app:8080
+}

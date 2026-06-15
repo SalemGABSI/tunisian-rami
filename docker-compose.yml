@@ -1,0 +1,31 @@
+# Run the whole game on an OVH VPS (or any Docker host) with automatic HTTPS.
+#
+# 1) point a domain (a free name.duckdns.org works) at this server's IP
+# 2) put that domain in ./Caddyfile
+# 3) docker compose up -d --build
+#
+# Caddy fetches a Let's Encrypt certificate automatically and reverse-proxies to
+# the app, transparently upgrading the WebSocket — so wss:// just works.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "8080"          # internal only; Caddy is the public entry point
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"         # http (Let's Encrypt challenge + redirect to https)
+      - "443:443"       # https
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
